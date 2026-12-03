@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Culturas · HidroponIA</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="planta" viewBox="0 0 24 24"><path d="M12 21v-5C12 10 7 8 2 8c0 6 4 9 10 8Zm0-3C12 6 17 4 22 3c0 7-3 10-10 10"/></symbol>
+<symbol id="editar" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4ZM14 6l4 4"/></symbol>
+<symbol id="excluir" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+</svg>
+<header><div class="wrap"><span class="logo"><svg><use href="#planta"/></svg></span>Hidropon<span>IA</span><small>Gestão de cultivos</small></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Culturas</h1><p>Gerencie as culturas e consulte o número de variedades de cada uma.</p></div>
+{% if not indisponivel %}<button id="nova"><b>+</b> Nova cultura</button>{% endif %}</div>
+{% for tipo,msg in get_flashed_messages(with_categories=true) %}<aside role="status" class="{{ tipo }}">{{ msg }}</aside>{% endfor %}
+{% if indisponivel %}<aside class="erro" role="alert">Não foi possível consultar as culturas. Confira a conexão e a configuração do banco. <a href="/">Tentar novamente</a></aside>
+{% else %}
+<section>
+<div class="tools"><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Buscar cultura" aria-label="Buscar cultura"></label>
+<span id="total" aria-live="polite"></span></div>
+<table><thead><tr><th>ID</th><th>Nome</th><th>Descrição</th><th>Variedades</th><th>Ações</th></tr></thead>
+<tbody>{% for c in culturas %}
+<tr data-nome="{{ c.nome }}" data-desc="{{ c.descricao or '' }}">
+<td>{{ c.id_cultura }}</td><td><strong>{{ c.nome }}</strong></td><td>{{ c.descricao or 'Sem descrição' }}</td>
+<td><span class="badge"><svg><use href="#planta"/></svg>{{ c.variedades }}</span></td>
+<td>{% for acao in ['editar','excluir'] %}<button class="{{ acao }}" data-url="{{ url_for('gravar', codigo=c.id_cultura, acao=acao) }}" aria-label="{{ acao|capitalize }} {{ c.nome }}" title="{{ acao|capitalize }}"><svg><use href="#{{ acao }}"/></svg></button>{% endfor %}</td>
+</tr>{% endfor %}</tbody></table>
+<p id="vazio" hidden>{{ 'Nenhuma cultura encontrada.' if culturas else 'Cadastre a primeira cultura para começar.' }}</p>
+</section>
+{% endif %}
+</main>
+<dialog aria-labelledby="titulo"><form method="post">
+<h2 id="titulo"></h2><input type="hidden" name="token" value="{{ session.token }}">
+<fieldset><label>Nome<input name="nome" maxlength="50" required pattern=".*\S.*" placeholder="Ex. Rúcula"></label>
+<label>Descrição <span>(opcional)</span><textarea name="descricao" maxlength="250" rows="4"></textarea></label><output></output></fieldset>
+<p id="aviso"></p><footer><button type="button">Cancelar</button><button type="submit"></button></footer>
+</form></dialog>
+</body></html>

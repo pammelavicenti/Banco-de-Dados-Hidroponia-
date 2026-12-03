@@ -1,0 +1,7 @@
+.work/
+.venv/
+.env
+*.pem
+__pycache__/
+*.pyc
+*.zip
