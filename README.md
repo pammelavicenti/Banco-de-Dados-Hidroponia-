@@ -8,7 +8,7 @@ O projeto precisa de Python e de um banco PostgreSQL. Para a demonstração do t
 
 ### Preparar o projeto no Windows
 
-Instale Python 3.11 ou superior. No PowerShell, abra a pasta do projeto e execute os comandos abaixo. A cópia do exemplo só acontece se ainda não houver arquivo de configuração.
+Instale Python 3.11 ou superior e baixe o projeto pelo botão **Code → Download ZIP** no GitHub. Extraia o arquivo, abra a pasta extraída no Explorador de Arquivos, digite `powershell` na barra de endereço e aperte Enter. Execute os comandos abaixo. A cópia do exemplo só acontece se ainda não houver arquivo de configuração.
 
 ~~~powershell
 py -m venv .venv
@@ -17,7 +17,9 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 notepad .env
 ~~~
 
-Configure a conexão e prepare o banco conforme as próximas seções. Em seguida rode `.\.venv\Scripts\python.exe app.py` e abra http://127.0.0.1:5000/. Reinicie o Flask após mudar o arquivo. Uma DATABASE_URL definida no ambiente tem precedência sobre o arquivo. O app não cria tabelas nem recarrega dados ao iniciar.
+No Bloco de Notas aberto pelo último comando, substitua a linha de exemplo por `DATABASE_URL=` seguido da URI do seu PostgreSQL e salve. Use um banco próprio ou uma conexão fornecida de forma privada. O arquivo `.env.example` contém dados fictícios, então precisa ser configurado para funcionar.
+
+Prepare o banco conforme a seção “Ordem dos scripts”. Se ele já contiver as tabelas e os dados do trabalho, não execute a carga novamente. Em seguida rode `.\.venv\Scripts\python.exe app.py` e abra http://127.0.0.1:5000/. Reinicie o Flask após mudar o arquivo. Uma DATABASE_URL definida no ambiente tem precedência sobre o arquivo. O app não cria tabelas nem recarrega dados ao iniciar.
 
 ## Aiven e DBeaver
 
@@ -42,9 +44,9 @@ Abra cada arquivo no editor da conexão correta. Use **Executar script SQL** (Al
 ## Demonstração
 
 1. Mostre Alface na tela e rode as consultas abaixo no DBeaver. Confira Crespa, Americana e Lollo Rossa.
-2. Clique em Nova cultura, informe Rúcula e cadastre. Anote o ID retornado na lista. Lacunas entre IDs são normais.
+2. Clique em Nova cultura, informe um nome de teste que ainda não exista e cadastre. Se Rúcula já estiver cadastrada, use outro nome. Anote o ID retornado na lista. Lacunas entre IDs são normais.
 3. Edite a descrição para “Folhas de sabor levemente picante.”, salve e recarregue. Execute novamente o SELECT de Cultura no DBeaver para mostrar a persistência.
-4. Exclua a Rúcula criada no passo 2 e confirme. Tente excluir Alface. Mostre a mensagem de bloqueio e repita as consultas para comprovar que Alface e as três variedades permanecem. Registre capturas sem dados da conexão.
+4. Exclua a cultura de teste criada no passo 2 e confirme. Tente excluir Alface. Mostre a mensagem de bloqueio e repita as consultas para comprovar que Alface e as três variedades permanecem. Registre capturas sem dados da conexão.
 
 ~~~sql
 SELECT current_database();
@@ -79,7 +81,7 @@ Os dois desenhos do relatório coincidem nas seis entidades e nas cinco relaçõ
 
 ## Testes e evidências locais
 
-Windows, Python 3.13, Flask, Chrome e PostgreSQL 19 local. As oito consultas retornaram respectivamente 3, 3, 3, 6, 2, 3, 2 e 3 linhas. A migração foi aplicada duas vezes em esquema isolado do ZIP com ID 85 inserido para teste e gerou 86. Foram conferidos os bloqueios de pais com dependentes, remoção e transferência da última etapa, campos inválidos, IDs inexistentes, falta de confirmação e indisponibilidade simulada. A conexão independente por Psycopg confirmou a descrição após recarregar, a remoção de Rúcula e as três variedades de Alface. Veja [edição no Chrome](evidencias/edicao.png) e [bloqueio em tela estreita](evidencias/bloqueio.png). Não houve verificação remota nem no DBeaver.
+Windows, Python 3.13, Flask, Chrome e PostgreSQL 19 local. As oito consultas retornaram respectivamente 3, 3, 3, 6, 2, 3, 2 e 3 linhas. A migração foi aplicada duas vezes em esquema isolado do ZIP com ID 85 inserido para teste e gerou 86. Foram conferidos os bloqueios de pais com dependentes, remoção e transferência da última etapa, campos inválidos, IDs inexistentes, falta de confirmação e indisponibilidade simulada. A conexão independente por Psycopg confirmou a descrição após recarregar, a remoção de Rúcula e as três variedades de Alface. Veja [edição no Chrome](evidencias/edicao.png) e [bloqueio em tela estreita](evidencias/bloqueio.png). Na demonstração com o Aiven, uma Rúcula cadastrada pelo aplicativo foi consultada no editor do Aiven e no DBeaver. A proteção da última etapa também foi testada no Aiven em uma transação revertida. As imagens vinculadas acima são dos testes locais.
 
 Para repetir, use exclusivamente uma base local de testes com a carga inicial, sem Rúcula, com Flask na porta 5000 conectado à mesma base e Chrome instalado. O teste do navegador grava e exclui dados. O teste da migração antiga só roda quando o ZIP original estiver extraído em .work/hidroponia-aiven.
 
