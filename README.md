@@ -1,6 +1,6 @@
 # HidroponIA
 
-Aplicação acadêmica em português para gerenciar culturas. A tela lista ID, nome, descrição e quantidade de variedades, busca por nome e permite cadastrar, editar e excluir com confirmação. O nome é obrigatório (até 50 caracteres) e a descrição é opcional (até 250). Requer JavaScript. O servidor de desenvolvimento atende somente na máquina local.
+Aplicação para gerenciar culturas. A tela lista ID, nome, descrição e quantidade de variedades, busca por nome e permite cadastrar, editar e excluir com confirmação. O nome é obrigatório (até 50 caracteres) e a descrição é opcional (até 250). Requer JavaScript. O servidor de desenvolvimento atende somente na máquina local.
 
 ## Executar no Windows
 
